@@ -1,0 +1,260 @@
+/**
+ * ShipEngine Admin Styles
+ * File: assets/css/admin.css
+ */
+
+.shipengine-admin-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    max-width: 1200px;
+}
+
+.shipengine-settings-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    box-shadow: 0 1px 1px rgba(0,0,0,.04);
+}
+
+.shipengine-settings-card h2 {
+    margin-top: 0;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 10px;
+    color: #23282d;
+    font-size: 20px;
+}
+
+.shortcode-examples {
+    background: #f6f7f7;
+    padding: 15px;
+    border-radius: 4px;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+}
+
+.shortcode-examples h4 {
+    margin: 15px 0 5px 0;
+    color: #0073aa;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.shortcode-examples h4:first-child {
+    margin-top: 0;
+}
+
+.shortcode-examples code {
+    display: block;
+    background: #fff;
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    margin-bottom: 10px;
+    font-family: Consolas, Monaco, 'Courier New', monospace;
+    font-size: 13px;
+    color: #333;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.shortcode-examples code:hover {
+    background: #f0f0f1;
+}
+
+.shortcode-examples code:last-child {
+    margin-bottom: 0;
+}
+
+/* API Test Section */
+#test-api-connection {
+    background: #0073aa;
+    border-color: #0073aa;
+    color: #fff;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 3px;
+    transition: all 0.2s ease;
+}
+
+#test-api-connection:hover {
+    background: #005a87;
+    border-color: #005a87;
+}
+
+#test-api-connection:disabled {
+    background: #ccc;
+    border-color: #ccc;
+    cursor: not-allowed;
+}
+
+#api-test-result .notice {
+    margin: 0;
+    padding: 10px 15px;
+    border-radius: 4px;
+}
+
+/* Recent Shipments Table */
+.shipengine-settings-card .wp-list-table {
+    margin-top: 15px;
+}
+
+.shipengine-settings-card .wp-list-table th {
+    background: #f6f7f7;
+    font-weight: 600;
+    color: #333;
+}
+
+.shipengine-settings-card .wp-list-table td {
+    vertical-align: middle;
+}
+
+.shipengine-settings-card .button-small {
+    padding: 4px 8px;
+    font-size: 11px;
+    line-height: 1.4;
+    text-decoration: none;
+}
+
+/* Form styling improvements */
+.form-table th {
+    width: 200px;
+    font-weight: 600;
+}
+
+.form-table td input[type="text"],
+.form-table td input[type="password"],
+.form-table td select {
+    width: 100%;
+    max-width: 400px;
+}
+
+.form-table .description {
+    margin-top: 5px;
+    font-style: italic;
+    color: #666;
+}
+
+.form-table .description a {
+    color: #0073aa;
+    text-decoration: none;
+}
+
+.form-table .description a:hover {
+    text-decoration: underline;
+}
+
+/* Status indicators */
+.status-indicator {
+    display: inline-block;
+    padding: 4px 8px;
+    border-radius: 3px;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.status-indicator.pending {
+    background: #fff3cd;
+    color: #856404;
+    border: 1px solid #ffeaa7;
+}
+
+.status-indicator.shipped {
+    background: #d1ecf1;
+    color: #0c5460;
+    border: 1px solid #bee5eb;
+}
+
+.status-indicator.delivered {
+    background: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.status-indicator.error {
+    background: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* Loading states */
+.loading-overlay {
+    position: relative;
+}
+
+.loading-overlay::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(255, 255, 255, 0.8);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.spinner {
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #0073aa;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Responsive admin styles */
+@media (max-width: 768px) {
+    .shipengine-admin-container {
+        margin: 10px;
+    }
+    
+    .shipengine-settings-card {
+        padding: 15px;
+    }
+    
+    .form-table th,
+    .form-table td {
+        display: block;
+        width: 100%;
+    }
+    
+    .form-table th {
+        padding-bottom: 5px;
+    }
+    
+    .form-table td {
+        padding-top: 0;
+        padding-bottom: 15px;
+    }
+}
+
+/* Copy functionality for shortcodes */
+.shortcode-examples code {
+    position: relative;
+}
+
+.shortcode-examples code::after {
+    content: 'Click to copy';
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    color: #666;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+}
+
+.shortcode-examples code:hover::after {
+    opacity: 1;
+}
